@@ -354,3 +354,6 @@ h1, h2, h3 { margin: 0; font-weight: 700; }
   .form-row { grid-template-columns: 1fr; }
   .footer-card { border-width: 6px; }
 }
+
+/* Headshots page: single-column prep tips */
+.prep > li { grid-template-columns: 1fr; }
