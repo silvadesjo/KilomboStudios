@@ -63,6 +63,7 @@ setTimeout(() => document.documentElement.classList.add('loaded'), 1800);
         const json = await res.json().catch(() => ({}));
         if (!res.ok || String(json.success) === 'false') throw new Error(json.message || res.status);
         btn.textContent = msg.done;
+        if (form.dataset.redirect) { location.href = form.dataset.redirect; return; }
         show(msg.ok, true);
         form.reset();
         setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 4000);

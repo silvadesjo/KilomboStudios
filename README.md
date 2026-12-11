@@ -12,6 +12,7 @@ Live at **kilombostudios.ca** (GitHub Pages, deployed from the `main` branch).
 | `about.html` | Story, values, address and hours (`#find-us`) |
 | `pricing.html` | Headshot packages (`#sessions`, `#more`), add-ons and policies (`#extras`) |
 | `book-a-shoot.html` | How booking works (`#how`), photo session request form (`#request`) |
+| `booking-confirmed.html` | Confirmation page shown after a photo session request (not indexed) |
 | `book.html` | Rates and memberships (`#rates`), booking request form (`#request`) |
 | `events.html` | Redirects old links to `workshops.html#past` |
 
