@@ -10,6 +10,8 @@ Live at **kilombostudios.ca** (GitHub Pages, deployed from the `main` branch).
 | `index.html` | Home: hero, what's on and past workshops, the five rooms, rates |
 | `workshops.html` | Next event (`#coming-up`), past workshops (`#past`), host a workshop form (`#host`) |
 | `about.html` | Story, values, address and hours (`#find-us`) |
+| `pricing.html` | Headshot packages (`#sessions`, `#more`), add-ons and policies (`#extras`) |
+| `book-a-shoot.html` | How booking works (`#how`), photo session request form (`#request`) |
 | `book.html` | Rates and memberships (`#rates`), booking request form (`#request`) |
 | `events.html` | Redirects old links to `workshops.html#past` |
 
