@@ -116,13 +116,14 @@ h1, h2, h3 { margin: 0; font-weight: 700; }
 .frame--now { box-shadow: 0 0 0 5px var(--violet); }
 
 /* ── Cow hide ────────────────────────────────────────────────────── */
-.hide-bg { background: #C9C8C3 url('../images/hide.jpg') center / cover no-repeat; }
+.hide-bg { background: #C9C8C3 url('../images/hillside.jpg') center 18% / cover no-repeat; }
+.hide-band.hide-bg { background-position: center 34%; }
 
 /* ── Home hero ───────────────────────────────────────────────────── */
 .hero { position: relative; overflow: hidden; }
 .hero::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 56%;
-  background: #C9C8C3 url('../images/hide.jpg') 30% 40% / cover no-repeat;
+  background: #C9C8C3 url('../images/hillside.jpg') center 22% / cover no-repeat;
   z-index: 0;
 }
 .hero .wrap {
