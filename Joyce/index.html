@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyce Silva film portfolio</title>
+<meta name="claude:search" content="A film photography portfolio for hotels, built to pitch stays in exchange for photographs. It opens on a full-screen dusk photograph and themed collections with their own tabs, with a full archive tab whose chapter tabs jump through eight chapters: a desert from dusk to night, Seville, Portugal, Mexico, Brazil and Rio in warm colour, and Rio, Salvador, Paris and Barcelona in black and white. It ends with the offer and contact details. Photographer portfolio, travel photography, hospitality collaboration page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3eee6,#15171b);--ink:light-dark(#1f1d1a,#ebe5db);--soft:light-dark(#6b645a,#a29a8e);--line:light-dark(#d9d0c2,#2c2f35);--blue:light-dark(#4a4845,#a8a49e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(48px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:min(92vh,900px);min-height:520px;background:#2a2d36;color:#f3eee6;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:16px;padding:22px max(5vw,16px);font-size:15px}
+.hero nav a{text-decoration:none;opacity:.9}
+.hero nav span{display:flex;gap:22px;flex-wrap:wrap}
+.hero .txt{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(32px,7vh,80px);max-width:640px}
+.hero h1{font-size:clamp(46px,8vw,92px);color:#f6f1e8}
+.hero p{font-size:clamp(17px,2vw,20px);margin:14px 0 0;color:#e6ddcf;max-width:34em}
+</style>
+<header class="hero">
+  <img src="images/desert-table.jpg" alt="Silhouette of a wrought-iron chair and table on a desert dune at sunset" width="1536" height="1024" fetchpriority="high">
+  <nav><a href="#top">Joyce Silva</a><span><a href="#work">Collections</a><a href="#archive">Archive</a><a href="#stay">Let's create</a><a href="#contact">Contact</a></span></nav>
+  <div class="txt" id="top">
+    <h1>Joyce Silva</h1>
+    <p>Film photography for hotels and the places people travel to feel something.</p>
+  </div>
+</header>
+
+<style>
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px);align-items:start}
+.intro h2{font-size:clamp(32px,4.4vw,52px)}
+.intro p{margin:0 0 1em;max-width:62ch;font-size:17px}
+.intro p:last-child{margin:0;color:var(--soft)}
+@media(max-width:760px){.intro .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band intro">
+  <div class="wrap">
+    <h2>Images that hold the feeling of a place.</h2>
+    <div>
+      <p>Hello, my name is Joyce, and welcome to the world through my lens. I shoot on film, and I try to capture the feeling of a place and time through the soft light playing in the dunes, the stillness before a heavy rain, or the tranquility of a garden.</p>
+      <p>Film slows the work down. Every frame is chosen, and the grain, colour and imperfections are part of the memory. The result is photography that takes people somewhere before they've arrived.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ch{padding-top:0}
+.ch header{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px;margin-bottom:clamp(24px,4vw,48px)}
+.ch h2{font-size:clamp(36px,5vw,56px)}
+.ch header p{margin:0;color:var(--soft);max-width:36em}
+.row{display:flex;gap:clamp(8px,1.2vw,16px);margin-bottom:clamp(8px,1.2vw,16px)}
+.row figure{margin:0;cursor:zoom-in;overflow:hidden;background:var(--line)}
+.row img{width:100%;height:auto;transition:transform .6s ease}
+.row figure:hover img{transform:scale(1.015)}
+.row figure:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:600px){.row{flex-direction:column}.row figure{flex:none!important}}
+</style>
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.tabs .in{max-width:1240px;margin:0 auto}
+.tabs .top{display:flex;gap:28px}
+.tabs a{display:inline-flex;align-items:center;min-height:52px;text-decoration:none;color:var(--soft);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.tabs a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sub{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+.sub::-webkit-scrollbar{display:none}
+.sub a{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:400;color:var(--ink);flex:none;margin:0}
+.sub a:hover,.sub a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sub[hidden],.view[hidden]{display:none}
+.ch{scroll-margin-top:130px}
+.sel header{border-top:0;padding-top:clamp(28px,4vw,48px)}
+</style>
+<nav class="tabs" aria-label="Portfolio views"><div class="in">
+  <div class="top"><a href="#work" id="t-work">Collections</a><a href="#archive" id="t-archive">Full archive</a></div>
+  <div class="sub" id="subw">
+    <a href="#corners">Quiet corners</a><a href="#dunes">Desert blue hour</a><a href="#sintra">Sintra and the Portuguese coast</a><a href="#sevilla">Seville in soft sun</a><a href="#cdmx">Mexico, stone and silver</a><a href="#bay">Bahia blues</a><a href="#ipanema">Ipanema gold</a><a href="#carnival">Rio in full colour</a><a href="#mono-brazil">Rio and Salvador in black and white</a><a href="#mono-paris">Paris and Barcelona in black and white</a>
+  </div>
+  <div class="sub" id="sub" hidden>
+    <a href="#desert">Desert</a><a href="#seville">Seville</a><a href="#portugal">Portugal</a><a href="#mexico">Mexico</a><a href="#brazil">Bay of All Saints</a><a href="#rio">Rio</a><a href="#bahia">Rio &amp; Salvador</a><a href="#cities">Paris &amp; Barcelona</a>
+  </div>
+</div></nav>
+
+<div class="view" id="v-work">
+<section class="band ch sel" id="corners">
+  <div class="wrap">
+    <header><h2>Quiet corners</h2><p>Courtyards, terraces, shaded lanes and windows: the in-between spaces where a stay slows down.</p></header>
+    <div id="c-corners"></div>
+  </div>
+</section>
+<section class="band ch" id="dunes">
+  <div class="wrap">
+    <header><h2>Desert blue hour</h2><p>Cool dusk over the dunes, a table set in the sand, and drums under the moon.</p></header>
+    <div id="c-dunes"></div>
+  </div>
+</section>
+<section class="band ch" id="sintra">
+  <div class="wrap">
+    <header><h2>Sintra and the Portuguese coast</h2><p>Soft pastels, pale stone and the turquoise Algarve sea.</p></header>
+    <div id="c-sintra"></div>
+  </div>
+</section>
+<section class="band ch" id="sevilla">
+  <div class="wrap">
+    <header><h2>Seville in soft sun</h2><p>Warm brick, cream walls, doves and guitar under the arches.</p></header>
+    <div id="c-sevilla"></div>
+  </div>
+</section>
+<section class="band ch" id="cdmx">
+  <div class="wrap">
+    <header><h2>Mexico, stone and silver</h2><p>Red volcanic stone, silver tiles and the deep green of the city.</p></header>
+    <div id="c-cdmx"></div>
+  </div>
+</section>
+<section class="band ch" id="bay">
+  <div class="wrap">
+    <header><h2>Bahia blues</h2><p>Ferries, helmsmen and island churches across the clear blue Bay of All Saints.</p></header>
+    <div id="c-bay"></div>
+  </div>
+</section>
+<section class="band ch" id="ipanema">
+  <div class="wrap">
+    <header><h2>Ipanema gold</h2><p>The last hour of sun at Ipanema, in silhouette below Dois Irmãos.</p></header>
+    <div id="c-ipanema"></div>
+  </div>
+</section>
+<section class="band ch" id="carnival">
+  <div class="wrap">
+    <header><h2>Rio in full colour</h2><p>Carnival neon and brass, then the bright, busy beach the morning after.</p></header>
+    <div id="c-carnival"></div>
+  </div>
+</section>
+<section class="band ch" id="mono-brazil">
+  <div class="wrap">
+    <header><h2>Rio and Salvador in black and white</h2><p>Mist over Guanabara Bay, fishermen and the people working the beach.</p></header>
+    <div id="c-mono-brazil"></div>
+  </div>
+</section>
+<section class="band ch" id="mono-paris">
+  <div class="wrap">
+    <header><h2>Paris and Barcelona in black and white</h2><p>Ironwork, carved stone and a café bar under neon.</p></header>
+    <div id="c-mono-paris"></div>
+  </div>
+</section>
+</div>
+
+<div class="view" id="v-archive" hidden>
+<section class="band ch" id="desert">
+  <div class="wrap">
+    <header><h2>Desert, from dusk to night</h2><p>A few days among the dunes: the blue hour, the people who live with this landscape, and music late into the night.</p></header>
+    <div id="g1"></div>
+  </div>
+</section>
+
+<section class="band ch" id="seville">
+  <div class="wrap">
+    <header><h2>Seville, in the heat of the day</h2><p>Shaded loggias, a patio behind an iron gate, guitar under the arches and doves by the water.</p></header>
+    <div id="g3"></div>
+  </div>
+</section>
+
+<section class="band ch" id="portugal">
+  <div class="wrap">
+    <header><h2>Portugal, from Lisbon to the sea</h2><p>Sintra's gardens and arches, a window over pastel rooftops, cliffs and still water at dusk, and a violin under a lit arch at night.</p></header>
+    <div id="g5"></div>
+  </div>
+</section>
+
+<section class="band ch" id="mexico">
+  <div class="wrap">
+    <header><h2>Mexico, stone and colour</h2><p>Quiet courtyards, carved façades, a card reading on red cloth and a flame tree in bloom.</p></header>
+    <div id="g4"></div>
+  </div>
+</section>
+
+<section class="band ch" id="brazil">
+  <div class="wrap">
+    <header><h2>Brazil, across the Bay of All Saints</h2><p>Ferries and helmsmen, island churches, swimmers in still green water, and a rainy café in Salvador.</p></header>
+    <div id="g7"></div>
+  </div>
+</section>
+
+<section class="band ch" id="rio">
+  <div class="wrap">
+    <header><h2>Rio, Carnival to sunset</h2><p>A street bloco in neon and brass, then Ipanema in the last light under Dois Irmãos.</p></header>
+    <div id="g8"></div>
+  </div>
+</section>
+
+<section class="band ch" id="bahia">
+  <div class="wrap">
+    <header><h2>Rio &amp; Salvador, in black and white</h2><p>Mist over Guanabara Bay, fishermen hauling nets, the Lacerda Elevator above the harbour, and the people working the beach.</p></header>
+    <div id="g6"></div>
+  </div>
+</section>
+
+<section class="band ch" id="cities">
+  <div class="wrap">
+    <header><h2>Paris &amp; Barcelona, in black and white</h2><p>Architecture up close: ironwork, carved stone and a café bar under neon.</p></header>
+    <div id="g2"></div>
+  </div>
+</section>
+</div>
+
+<style>
+.stay{background:#4a4845;color:#f3eee6}
+:root[data-theme=dark] .stay{background:#2a2928}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stay{background:#2a2928}}
+.stay .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.stay h2{font-size:clamp(38px,5vw,58px);color:#fff}
+.stay .lead{font-size:18px;margin:20px 0 0;color:#e6e2dc;max-width:32em}
+.stay ul{list-style:none;margin:0;padding:0}
+.stay li{border-top:1px solid rgba(255,255,255,.22);padding:18px 0}
+.stay li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.stay h3{font-size:26px;color:#fff;margin-bottom:4px}
+.stay li p{margin:0;color:#d6d2cc}
+@media(max-width:760px){.stay .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band stay" id="stay">
+  <div class="wrap">
+    <div>
+      <h2>Let's create</h2>
+      <p class="lead">I work with independent and boutique hotels. Over a few days on the property, I make a body of film work that tells your guests' story in your space.</p>
+    </div>
+    <ul>
+      <li><h3>A curated set of film scans</h3><p>High-resolution images ready for your website, social channels and press.</p></li>
+      <li><h3>The whole atmosphere</h3><p>Rooms and interiors, small details, light at different hours, and the surroundings that make the trip.</p></li>
+      <li><h3>Use on your own channels</h3><p>Usage terms agreed up front, so your team knows exactly where the images can go.</p></li>
+      <li><h3>Behind the scenes</h3><p>A short series from the stay, ready to share on your social channels.</p></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.contact{text-align:center}
+.contact h2{font-size:clamp(40px,6vw,68px)}
+.contact p{margin:16px auto 28px;max-width:34em;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border:1px solid var(--ink);text-decoration:none;font-weight:500}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg)}
+.contact .alt{margin:18px auto 0;font-size:15px}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+</style>
+<section class="band contact" id="contact">
+  <h2>Let's make something together.</h2>
+  <p>If your property has a feeling worth capturing, I'd love to hear about it.</p>
+  <a class="btn" href="mailto:joyce@kilombostudios.ca">joyce@kilombostudios.ca</a>
+  <p class="alt"><a href="https://kilombostudios.ca/Joyce">kilombostudios.ca/Joyce</a></p>
+</section>
+<footer><span>© Joyce Silva</span><span>Shot on film · Toronto</span></footer>
+
+<style>
+#lb{position:fixed;inset:0;background:rgba(12,12,14,.96);display:none;align-items:center;justify-content:center;z-index:9;padding:56px 64px}
+#lb.on{display:flex}
+#lb img{max-height:100%;max-width:100%;object-fit:contain}
+#lb button{position:absolute;background:none;border:0;color:#eee;font:28px/1 Jost,sans-serif;width:48px;height:48px;cursor:pointer}
+#lb button:focus-visible{outline:2px solid #a8a49e}
+#lbx{top:8px;right:8px}#lbp{left:8px;top:50%}#lbn{right:8px;top:50%}
+@media(max-width:600px){#lb{padding:56px 8px}#lbp,#lbn{top:auto;bottom:8px}}
+</style>
+<style>
+#totop{position:fixed;right:max(16px,3vw);bottom:max(16px,3vw);z-index:8;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:500 15px/1 Jost,"Helvetica Neue",Arial,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+#totop.on{opacity:1;pointer-events:auto}
+#totop:hover,#totop:focus-visible{background:var(--ink);color:var(--bg)}
+#totop:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+<button id="totop" type="button" aria-label="Back to top">↑ Top</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img id="lbi" alt="">
+  <button id="lbx" aria-label="Close">×</button>
+  <button id="lbp" aria-label="Previous photo">‹</button>
+  <button id="lbn" aria-label="Next photo">›</button>
+</div>
+
+<script>
+{
+const P=(f,w,h,a)=>({f,w,h,a});
+const desert=[
+ [P('desert-waiting',1536,1024,'A man in a blue robe and white turban sits on a dune beside a resting dog, watching the sky')],
+ [P('desert-drone',1024,1536,'A dog sits on a dune, looking up at a drone in a pale sky'),P('desert-two-men',1536,1024,'Two men in blue robes stand on the dunes as a dog walks past')],
+ [P('desert-camel',1536,1024,'A camel in the foreground, dunes and a low setting sun beyond'),P('desert-ridge',1536,1024,'Dune ridges in silhouette against a fading sky')],
+ [P('desert-silhouette',1536,1024,'A person in silhouette against the dusk glow above the dunes'),P('desert-drummers',1536,1024,'Musicians drumming and clapping around a fire pit at night')],
+ [P('desert-moon',1536,1024,'Drummers at night under a crescent moon and a bare tree with a hanging lamp')]
+];
+const cities=[
+ [P('paris-tower',1193,1800,'The Eiffel Tower framed by dark leaves, in black and white'),P('paris-arc',1800,1193,'The Arc de Triomphe and a street lamp, in black and white')],
+ [P('paris-coffers',1800,1193,'Carved stone coffers with rosettes under the Arc de Triomphe')],
+ [P('paris-arches',1193,1800,'Inner arches of the Arc de Triomphe with engraved names'),P('paris-tower-trees',1193,1800,'The Eiffel Tower rising above treetops'),P('paris-iron',1800,1193,'Ironwork of the Eiffel Tower’s first level seen through leaves')],
+ [P('paris-bar',1800,1193,'A Paris café bar under curving neon lights, in black and white'),P('barcelona-roofs',1800,1193,'Barcelona rooftops and a domed tower, with the Sagrada Família in the distance')]
+];
+const L=1800,S=1193;
+const seville=[
+ [P('seville-arch',S,L,'A guitarist plays beneath a brick arcade framing a misty fountain in the plaza'),P('seville-loggia',L,S,'A shaded loggia with tiled arches opening onto trees and flags')],
+ [P('seville-doves',L,S,'Two white doves on a stone ledge beside a green pond under trees')],
+ [P('seville-gate',S,L,'A wrought-iron gate opening onto a sunny patio with plants and a fountain'),P('seville-plane-tree',S,L,'White doves nesting in the hollows of a pale plane tree'),P('seville-guitarists',L,S,'Two older guitarists smiling against a warm brick wall')],
+ [P('seville-dome',L,S,'A tiled church dome rising between cream and pink buildings'),P('seville-street',L,S,'A narrow street shaded by white sail awnings, leading to a carved gateway')],
+ [P('seville-lane',S,L,'A quiet white and yellow lane with iron balconies and lanterns'),P('seville-duck',L,S,'A duck pauses on a brick ledge beside a green garden pond')]
+];
+const portugal=[
+ [P('portugal-couple',L,S,'A couple sits close together on a stone quay facing wide, pale water')],
+ [P('portugal-steps-to-sea',S,L,'Steps between white and yellow walls lead down to a blue sea'),P('portugal-paddle',S,L,'A paddleboarder under a rising moon on a pink and blue evening sea'),P('portugal-sea-arches',L,S,'Kayakers paddle through golden sea-cliff arches over turquoise water')],
+ [P('portugal-tram-street',S,L,'A tree arches over a tram street that drops toward the river'),P('portugal-bougainvillea',L,S,'Bright pink bougainvillea below a palm tree and a red awning')],
+ [P('portugal-villa',S,L,'A stone villa with arched shutters and red geraniums, framed by palm fronds'),P('portugal-garden-steps',S,L,'Stone garden steps climbing through green foliage past white statues'),P('portugal-window',S,L,'A dark red window looking out over pastel hillside houses')],
+ [P('portugal-arch-town',L,S,'A pointed stone arch framing a sunlit square, pastel buildings and a fountain'),P('portugal-arch-hill',S,L,'A stone arch framing a town below a forested hill topped with castle walls'),P('portugal-chimneys',S,L,'Tall white conical chimneys above white and yellow palace walls')],
+ [P('portugal-violinist',L,S,'A violinist plays under a lit stone archway at night while a man listens')]
+];
+const mexico=[
+ [P('mexico-courtyard',L,S,'A colonial courtyard seen from an upper gallery, stone columns and a timber ceiling around tall trees')],
+ [P('mexico-soumaya',S,L,'A curving building clad in silver hexagonal tiles, people seated on the steps below'),P('mexico-soumaya-steps',S,L,'The tiled façade sweeping up above crowded steps'),P('mexico-tiles',L,S,'Close detail of silver hexagonal tiles fading into light')],
+ [P('mexico-palacio',L,S,'A long red stone palace façade with green awnings lit at dusk'),P('mexico-arcade',L,S,'A carved stone arcade with iron lamps and people resting under trimmed trees')],
+ [P('mexico-cards',L,S,'A hand pointing at Spanish playing cards spread on red cloth'),P('mexico-flame-tree',L,S,'A man walks beneath a flame tree in red bloom'),P('mexico-agave',L,S,'Giant blue agave leaves pressing against a green fence')]
+];
+const brazil=[
+ [P('brazil-helm',S,L,'A helmsman in a cap steers a wooden ship’s wheel across the bay'),P('brazil-ferry-woman',L,S,'A woman on a ferry rail, a green island and white clouds behind her')],
+ [P('brazil-swimmers',L,S,'Swimmers floating and talking in calm, pale green water, seen from above')],
+ [P('brazil-church',S,L,'A white and yellow colonial church behind a sea wall and a palm'),P('brazil-boat',L,S,'A small passenger boat crosses the bay toward a green island'),P('brazil-pier-man',L,S,'A young man leans on a pier rail beside rusted posts and a moored boat')],
+ [P('brazil-rain-cafe',L,S,'A man in a hooded jacket crosses a rainy street seen from under a café umbrella')],
+ [P('brazil-helm-hand',L,S,'Close detail of a weathered hand on the ship’s wheel'),P('brazil-moored',L,S,'A blue and white boat moored by rusted pier posts on turquoise water'),P('brazil-helm-wide',L,S,'The helmsman under orange life jackets, steering toward the far shore')],
+ [P('brazil-lighthouse',L,S,'A striped lighthouse and stone fort on a green headland above the sea'),P('brazil-rocks',L,S,'People exploring dark tide-pool rocks beside a misty sea')],
+ [P('brazil-ferry-deck',L,S,'The city hillside seen from a rusting ferry deck, two men talking at the rail'),P('brazil-hillside',L,S,'A hillside of houses and green above the waterfront, a white church below')],
+ [P('brazil-cattle',L,S,'White and brown cattle grazing on rolling green hills'),P('brazil-weir',L,S,'Brown river water pouring over a small weir among green growth'),P('brazil-bougainvillea',L,S,'A mass of magenta bougainvillea between a pine and a palm under a pale sky')]
+];
+const rio=[
+ [P('rio-dancer',S,L,'A dancer in neon green reaches skyward as a sousaphone plays behind her'),P('rio-drummer',L,S,'A drummer raises his sticks and open hand above a sunlit Carnival crowd')],
+ [P('rio-rainbow',L,S,'A smiling woman in red braids, mirrored visor and rainbow earrings at a street party')],
+ [P('rio-bloco-crowd',S,L,'A packed street bloco of feathers, fans and neon under tall trees'),P('rio-umbrellas-dusk',L,S,'Beach umbrellas in silhouette below the twin peaks of Dois Irmãos at dusk')],
+ [P('rio-silhouettes',L,S,'Bathers in silhouette at Ipanema as the sun sinks beside Dois Irmãos')],
+ [P('rio-sun-pair',L,S,'Two friends silhouetted on the sand, sun flaring over the mountain'),P('rio-umbrella-shade',L,S,'Looking out from under a blue umbrella across a crowded, sunlit beach')],
+ [P('rio-sunglasses-vendor',S,L,'An older vendor with a rack of sunglasses beside beachgoers under umbrellas'),P('rio-bikini-vendor',L,S,'A vendor carries a parasol hung with bikinis past seafront towers'),P('rio-beach-towers',S,L,'Beachgoers and green umbrellas in front of white seafront apartment towers')],
+ [P('rio-umbrellas',L,S,'A packed beach of colourful umbrellas beneath a huge granite peak'),P('rio-dog',L,S,'A woman on a beach towel strokes a small dog in a lilac harness')],
+ [P('rio-blur',L,S,'A blurred, sunlit swirl of beach vendors and bathers before seafront buildings')],
+ [P('rio-dusk-crowd',L,S,'A Carnival crowd walking the seafront at dusk toward Dois Irmãos'),P('rio-leme-rock',L,S,'A great granite rock rising above trees, buses and beach stalls'),P('rio-tree',L,S,'The sprawling, twisting limbs of an old tree in a seaside park')]
+];
+const bahia=[
+ [P('bw-sugarloaf',L,S,'Sugarloaf Mountain and Guanabara Bay under low mist, the city spread below')],
+ [P('bw-christ',L,S,'Christ the Redeemer, arms open against a pale, misty sky'),P('bw-forest-peak',L,S,'A granite peak glimpsed through palms and forest above the city')],
+ [P('bw-cooler-vendor',L,S,'A beach vendor in mirrored glasses rests his hand on his cooler'),P('bw-vendor-smile',L,S,'A smiling vendor in cap and dark glasses holds his pot by the sea')],
+ [P('bahia-nets',L,S,'Two fishermen pull a net through shallow water, a boat moored behind them')],
+ [P('bahia-shore-crew',L,S,'Fishermen and a smiling woman gather around nets on the sand'),P('bahia-lane',S,L,'A cobbled lane between colonial houses under a huge tree')],
+ [P('bahia-reaching',L,S,'A woman reaches toward the net as a fisherman wades in behind her'),P('bahia-starfish',L,S,'A vendor holds a tub of starfish and shells in a busy square')],
+ [P('bahia-fountain',L,S,'An ornate fountain behind a railing hung with ribbons, a man passing with a cane')],
+ [P('bw-lacerda-tower',S,L,'The Lacerda Elevator tower rising above the lower city and harbour'),P('bw-lacerda-bay',L,S,'The Lacerda Elevator beside the bay, the round sea fort and moored boats below')],
+ [P('bw-palm-climber',S,L,'A laughing woman clinging high on a coconut palm trunk'),P('bw-fisherman',L,S,'A fisherman with a long rod walks the edge of a rough sea'),P('bw-rooftop-palm',S,L,'A small palm and shrub on a walled rooftop above the city')],
+ [P('bw-port-roofs',L,S,'Office rooftops falling away to the port, ferries crossing the bay'),P('bw-hillside',L,S,'Stacked hillside houses beneath power lines, a billboard at the corner')],
+ [P('bw-rocks',L,S,'A low reef of dark rocks in still water, the island on the horizon'),P('bw-facade',S,L,'Looking up a narrow light well of white apartment walls and windows')],
+ [P('bahia-swimmers',L,S,'A lone figure at the water’s edge under a grey sky, swimmers and boats beyond'),P('bahia-aerial',L,S,'An aerial view of a beach, its trees casting long shadows toward the sea')]
+];
+const pick=(...n)=>n.map(f=>[desert,seville,portugal,mexico,brazil,rio,bahia,cities].flat(2).find(p=>p.f===f));
+const cols={'corners':[[...pick('seville-gate'),...pick('portugal-villa'),...pick('mexico-courtyard')],[...pick('seville-loggia'),...pick('portugal-window')],[...pick('portugal-garden-steps'),...pick('seville-lane'),...pick('mexico-arcade')],[...pick('brazil-rain-cafe')]],'dunes':[[...pick('desert-waiting')],[...pick('desert-drone'),...pick('desert-camel'),...pick('desert-ridge')],[...pick('desert-silhouette'),...[P('desert-table',1536,1024,'Silhouette of a wrought-iron chair and table on a desert dune at sunset')]],[...pick('desert-moon'),...pick('desert-drummers')]],'sintra':[[...pick('portugal-arch-town'),...pick('portugal-arch-hill')],[...pick('portugal-chimneys'),...pick('portugal-tram-street'),...pick('portugal-bougainvillea')],[...pick('portugal-steps-to-sea'),...pick('portugal-paddle'),...pick('portugal-sea-arches')],[...pick('portugal-couple')]],'sevilla':[[...pick('seville-arch'),...pick('seville-street')],[...pick('seville-doves')],[...pick('seville-plane-tree'),...pick('seville-guitarists'),...pick('seville-duck')],[...pick('seville-dome')]],'cdmx':[[...pick('mexico-soumaya'),...pick('mexico-soumaya-steps'),...pick('mexico-tiles')],[...pick('mexico-palacio'),...pick('mexico-flame-tree')],[...pick('mexico-cards'),...pick('mexico-agave')]],'bay':[[...pick('brazil-helm'),...pick('brazil-ferry-woman')],[...pick('brazil-swimmers')],[...pick('brazil-church'),...pick('brazil-boat'),...pick('brazil-pier-man')],[...pick('brazil-helm-hand'),...pick('brazil-moored')]],'ipanema':[[...pick('rio-silhouettes')],[...pick('rio-sun-pair'),...pick('rio-umbrellas-dusk')],[...pick('rio-umbrella-shade'),...pick('rio-dusk-crowd')]],'carnival':[[...pick('rio-dancer'),...pick('rio-drummer')],[...pick('rio-rainbow')],[...pick('rio-bloco-crowd'),...pick('rio-sunglasses-vendor'),...pick('rio-bikini-vendor')],[...pick('rio-umbrellas'),...pick('rio-beach-towers')]],'mono-brazil':[[...pick('bw-sugarloaf')],[...pick('bw-christ'),...pick('bw-forest-peak')],[...pick('bw-palm-climber'),...pick('bw-vendor-smile'),...pick('bw-cooler-vendor')],[...pick('bahia-nets'),...pick('bahia-shore-crew')],[...pick('bw-lacerda-tower'),...pick('bw-fisherman')]],'mono-paris':[[...pick('paris-tower'),...pick('paris-arc')],[...pick('paris-coffers')],[...pick('paris-arches'),...pick('paris-tower-trees'),...pick('paris-iron')],[...pick('paris-bar'),...pick('barcelona-roofs')]]};
+const groups={};let all=[];
+const render=(rows,id)=>{const g=groups[id]=[];document.getElementById(id).innerHTML=rows.map(r=>'<div class="row">'+r.map(p=>{const i=g.push(p)-1;return `<figure tabindex="0" data-g="${id}" data-i="${i}" style="flex:${(p.w/p.h).toFixed(3)}"><img src="images/${p.f}.jpg" alt="${p.a}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></figure>`}).join('')+'</div>').join('')};
+for(const k in cols)render(cols[k],'c-'+k);
+render(desert,'g1');render(seville,'g3');render(portugal,'g5');render(mexico,'g4');render(brazil,'g7');render(rio,'g8');render(bahia,'g6');render(cities,'g2');
+const lb=document.getElementById('lb'),li=document.getElementById('lbi');let cur=0,last=null;
+const show=i=>{cur=(i+all.length)%all.length;const p=all[cur];li.src='images/'+p.f+'.jpg';li.alt=p.a};
+const open=(g,i,el)=>{last=el;all=groups[g];show(i);lb.classList.add('on');document.getElementById('lbx').focus()};
+const close=()=>{lb.classList.remove('on');last&&last.focus()};
+document.addEventListener('click',e=>{const f=e.target.closest('figure[data-i]');if(f)open(f.dataset.g,+f.dataset.i,f)});
+document.addEventListener('keydown',e=>{
+ if(!lb.classList.contains('on')){const f=e.target.closest&&e.target.closest('figure[data-i]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(f.dataset.g,+f.dataset.i,f)}return}
+ if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+document.getElementById('lbx').onclick=close;
+document.getElementById('lbp').onclick=()=>show(cur-1);
+document.getElementById('lbn').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+const work=Object.keys(cols);const chap=['desert','seville','portugal','mexico','brazil','rio','bahia','cities'];
+const vw=document.getElementById('v-work'),va=document.getElementById('v-archive'),sub=document.getElementById('sub'),subw=document.getElementById('subw'),tw=document.getElementById('t-work'),ta=document.getElementById('t-archive');
+const route=()=>{const h=location.hash.slice(1);const arc=h==='archive'||chap.includes(h);
+ vw.hidden=arc;va.hidden=!arc;sub.hidden=!arc;subw.hidden=arc;
+ tw.toggleAttribute('aria-current',!arc);ta.toggleAttribute('aria-current',arc);if(arc)ta.setAttribute('aria-current','page');else tw.setAttribute('aria-current','page');
+ [...sub.querySelectorAll('a'),...subw.querySelectorAll('a')].forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+ const t=(chap.includes(h)||work.includes(h))?document.getElementById(h):(h==='work'||h==='archive')?document.querySelector('.tabs'):null;
+ if(t)requestAnimationFrame(()=>t.scrollIntoView({block:'start'}));};
+addEventListener('hashchange',route);route();
+const tt=document.getElementById('totop');
+const ttc=()=>tt.classList.toggle('on',scrollY>innerHeight*0.8);
+addEventListener('scroll',ttc,{passive:true});ttc();
+tt.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+
+
+}
+</script>
+</body>
+</html>
