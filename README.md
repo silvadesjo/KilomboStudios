@@ -7,7 +7,7 @@ Live at **kilombostudios.ca** (GitHub Pages, deployed from the `main` branch).
 
 | File | What's on it |
 |---|---|
-| `index.html` | Home: hero, what's on and past workshops, the five rooms, rates |
+| `index.html` | Home: hero, what's on and past workshops, the four rooms, rates |
 | `workshops.html` | Next event (`#coming-up`), past workshops (`#past`), host a workshop form (`#host`) |
 | `about.html` | Story, values, address and hours (`#find-us`) |
 | `pricing.html` | Headshot packages (`#sessions`, `#more`), add-ons and policies (`#extras`) |
