@@ -11,6 +11,8 @@ Live at **kilombostudios.ca** (GitHub Pages, deployed from the `main` branch).
 | `workshops.html` | Next event (`#coming-up`), past workshops (`#past`), host a workshop form (`#host`) |
 | `about.html` | Story, values, address and hours (`#find-us`) |
 | `pricing.html` | Headshot packages (`#sessions`, `#more`), add-ons and policies (`#extras`) |
+| `actor-headshots.html`, `linkedin-headshots.html` | Headshots sub-pages, linked from the row under the menu |
+| `french-conversation-circle.html` | Weekly French circle, tickets on Eventbrite |
 | `book-a-shoot.html` | How booking works (`#how`), photo session request form (`#request`) |
 | `booking-confirmed.html` | Confirmation page shown after a photo session request (not indexed) |
 | `book.html` | Rates and memberships (`#rates`), booking request form (`#request`) |
