@@ -97,9 +97,10 @@ label.f{display:grid;gap:4px;font-weight:600;font-size:15px}
 <style>
 dialog{border:0;border-radius:10px;padding:20px;max-width:min(92vw,460px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog img{display:block;max-width:100%;max-height:56vh;margin:12px auto}
-@media print{body.p>main{display:none}body.p{margin:0;background:none}body.p dialog{position:fixed;inset:0;margin:0;padding:0;width:var(--pw,4in);height:var(--ph,6in);max-width:none;max-height:none;overflow:hidden;border-radius:0}body.p dialog::backdrop{background:none}body.p dialog>:not(img){display:none}body.p dialog img{width:var(--pw,4in);height:var(--ph,6in);max-height:none;max-width:none;margin:0}}
+#pages{display:none}#copies{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-weight:600}#copies button{width:46px;padding:0;font-size:22px}#cn{min-width:2ch;text-align:center;font-size:20px}#cw{font-weight:400;color:var(--mute);font-size:15px}
+@media print{body.p{margin:0;background:none}body.p>main,body.p dialog{display:none!important}body.p #pages{display:block}#pages img{display:block;width:var(--pw,4in);height:var(--ph,6in);break-after:page;break-inside:avoid}#pages img:last-child{break-after:auto}}
 </style><style id="pg"></style>
-<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Your print is ready</h2><p id="dn">On a phone, press and hold the picture to save it to your photos.</p><img id="out" alt="Finished print"><div class="row"><button id="save" hidden>Save file</button><button id="shr" hidden>Share or print</button><button id="prt" hidden>Print</button><button id="close">Close</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Your print is ready</h2><p id="dn">On a phone, press and hold the picture to save it to your photos.</p><img id="out" alt="Finished print"><div id="copies" role="group" aria-label="Copies" hidden>Copies<button id="less" aria-label="One copy fewer">&minus;</button><span id="cn" role="status">1</span><button id="more" aria-label="One copy more">+</button><span id="cw"></span></div><div class="row"><button id="save" hidden>Save file</button><button id="shr" hidden>Share or print</button><button id="prt" hidden>Print</button><button id="close">Close</button></div></dialog><div id="pages" aria-hidden="true"></div>
 <script>{
 const $=i=>document.getElementById(i),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const rng=s=>()=>{s=s*1664525+1013904223>>>0;return s/4294967296};
@@ -239,17 +240,20 @@ function useLogo(url){if(!url){logoImg=null;sync();return}const i=new Image;i.on
 $('logo').onclick=()=>{$('logofile').value='';$('logofile').click()};$('logofile').onchange=e=>{const f=e.target.files[0];if(f){const r=new FileReader;r.onload=()=>useLogo(r.result);r.readAsDataURL(f)}};
 $('nologo').onclick=()=>{S.logo='';useLogo('')};$('reset').onclick=()=>{S={...DEF};logoImg=null;sync();say('Design reset.')};
 
-let blob,dl=null,url,base='kilombo-2027-test',lastKey='',lastBase='';const TITLE=document.title;const local=!window.claude&&self===top;
+let blob,dl=null,url,base='kilombo-2027-test',lastKey='',lastBase='',shown='';const TITLE=document.title;const local=!window.claude&&self===top;
 if(window.claude?.use)claude.use('downloads').then(d=>{dl=d;$('save').hidden=!d}).catch(()=>{});
 if(local){$('save').hidden=false;$('prt').hidden=false}
 
 $('get').onclick=async()=>{const N=slots();if(P.slice(0,N).some(p=>!p)){say('Fill the empty spots first, or choose a layout with fewer photos.');return}
  const o=mk(cv.width,cv.height);draw(o.getContext('2d'),true);const b=await new Promise(r=>o.toBlob(r,'image/jpeg',.95));const a=new Uint8Array(await b.arrayBuffer());if(a[6]==74&&a[7]==70){a[13]=1;a[14]=a[16]=1;a[15]=a[17]=44}
- blob=new Blob([a],{type:'image/jpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('out').src=url;const test=P.slice(0,N).some(p=>p.s),key=P.slice(0,N).map(p=>p.id).join();if(test)base='kilombo-2027-test';else if(key!==lastKey){lastKey=key;base='kilombo-2027-'+String(n).padStart(3,'0');n++}else base=lastBase;if(!test)lastBase=base;$('num').value=n;document.title=base;$('dt').textContent=test?'Test print with sample pictures':'Strip '+base.slice(-3)+' is ready';{let ok=false;try{ok=local&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[file()]})}catch(e){}$('shr').hidden=!ok;$('prt').hidden=!local||ok}$('dlg').showModal();keep()};
+ blob=new Blob([a],{type:'image/jpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('out').src=url;const test=P.slice(0,N).some(p=>p.s),key=P.slice(0,N).map(p=>p.id).join();if(test)base='kilombo-2027-test';else if(key!==lastKey){lastKey=key;base='kilombo-2027-'+String(n).padStart(3,'0');n++}else base=lastBase;if(base!==shown){copies=1;shown=base}setCopies(copies);if(!test)lastBase=base;$('num').value=n;document.title=base;$('dt').textContent=test?'Test print with sample pictures':'Strip '+base.slice(-3)+' is ready';{let ok=false;try{ok=local&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[file()]})}catch(e){}$('shr').hidden=!ok;$('prt').hidden=!local||ok;$('copies').hidden=$('prt').hidden;if(ok)$('dn').textContent='Tap Share or print, then Print. Choose the number of copies on your phone\'s print screen.'}$('dlg').showModal();keep()};
 const file=()=>new File([blob],base+'.jpg',{type:'image/jpeg'});
 $('save').onclick=async()=>{const f=base+'.jpg';if(dl){try{await dl.save({filename:f,data:blob});$('dn').textContent='Saved as '+f}catch(e){$('dn').textContent='Not saved. Press and hold the picture to save it instead.'}}else{const a=document.createElement('a');a.href=url;a.download=f;a.click()}};
 $('shr').onclick=async()=>{try{await navigator.share({files:[file()]})}catch(e){}};
-$('prt').onclick=()=>{const L=S.layout=='1',a=L?'6in':'4in',b=L?'4in':'6in';$('pg').textContent=`@media print{@page{size:${a} ${b};margin:0}:root{--pw:${a};--ph:${b}}}`;document.body.classList.add('p');window.print();document.body.classList.remove('p')};
+let copies=1;const setCopies=v=>{copies=Math.max(1,Math.min(20,v));$('cn').textContent=copies;$('less').disabled=copies<2;$('more').disabled=copies>19;$('cw').textContent=S.layout=='1'?`${copies} sheet${copies>1?'s':''} of 4x6`:`${copies} sheet${copies>1?'s':''}, ${copies*2} strips`};
+$('less').onclick=()=>setCopies(copies-1);$('more').onclick=()=>setCopies(copies+1);
+$('prt').onclick=async()=>{const L=S.layout=='1',a=L?'6in':'4in',b=L?'4in':'6in';$('pg').textContent=`@media print{@page{size:${a} ${b};margin:0}:root{--pw:${a};--ph:${b}}}`;$('pages').replaceChildren(...Array.from({length:copies},()=>{const i=new Image;i.src=url;return i}));await Promise.all([...$('pages').children].map(i=>i.decode().catch(()=>{})));document.body.classList.add('p');window.print()};
+addEventListener('afterprint',()=>document.body.classList.remove('p'));
 $('close').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>{document.title=TITLE});
 $('num').value=n;$('num').onchange=e=>{n=Math.max(1,Math.min(9999,Math.floor(+e.target.value)||1));e.target.value=n;lastKey='';keep()};
 /* camera folder: checks a folder on this computer and puts each new JPEG in the next empty spot */
