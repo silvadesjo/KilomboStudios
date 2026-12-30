@@ -96,7 +96,8 @@
     (function () {
       const q = new URLSearchParams(location.search), n = q.get('order') || '', total = q.get('total') || '';
       if (!/^KP-\d{4}-[A-Z0-9]{4}$/.test(n)) return;
-      document.getElementById('order-line').textContent = 'Thank you! Your order number is ' + n + '. Take a screenshot or write it down for pickup.';
+      const short = n.slice(-4);   // customers see the last 4 characters; the sheet and emails keep the full number
+      document.getElementById('order-line').textContent = 'Thank you! Your order number is ' + short + '. Take a screenshot or write it down for pickup.';
       if (!/^\d{1,4}\.\d{2}$/.test(total) || !(+total > 0)) return;
       const title = document.getElementById('pay-title'), text = document.getElementById('pay-text');
       if (q.get('pay') === 'pickup') {
@@ -104,7 +105,7 @@
         text.textContent = 'By debit or credit at the studio.';
       } else {
         title.textContent = 'Send $' + total + ' by Interac e-Transfer';
-        text.textContent = 'To joyce@kilombostudios.ca, with ' + n + ' in the message. We start printing once it arrives.';
+        text.textContent = 'To joyce@kilombostudios.ca, with ' + short + ' in the message. We start printing once it arrives.';
       }
     })();
   </script>
