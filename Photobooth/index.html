@@ -96,11 +96,12 @@ label.f{display:grid;gap:4px;font-weight:600;font-size:15px}
 </section></main>
 <style>
 dialog{border:0;border-radius:10px;padding:20px;max-width:min(92vw,460px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.7)}
+#pdf{background:var(--hot);border-color:var(--hot);color:#fff}
 dialog img{display:block;max-width:100%;max-height:56vh;margin:12px auto}
 #pages{display:none}#copies{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-weight:600}#copies button{width:46px;padding:0;font-size:22px}#cn{min-width:2ch;text-align:center;font-size:20px}#cw{font-weight:400;color:var(--mute);font-size:15px}
 @media print{body.p{margin:0;background:none}body.p>main,body.p dialog{display:none!important}body.p #pages{display:block}#pages img{display:block;width:var(--pw,4in);height:var(--ph,6in);break-after:page;break-inside:avoid}#pages img:last-child{break-after:auto}}
 </style><style id="pg"></style>
-<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Your print is ready</h2><p id="dn">On a phone, press and hold the picture to save it to your photos.</p><img id="out" alt="Finished print"><div id="copies" role="group" aria-label="Copies" hidden>Copies<button id="less" aria-label="One copy fewer">&minus;</button><span id="cn" role="status">1</span><button id="more" aria-label="One copy more">+</button><span id="cw"></span></div><div class="row"><button id="save" hidden>Save file</button><button id="shr" hidden>Share or print</button><button id="prt" hidden>Print</button><button id="close">Close</button></div></dialog><div id="pages" aria-hidden="true"></div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Your print is ready</h2><p id="dn">Save the 4x6 PDF to print from a computer. On a phone, press and hold the picture to save it.</p><img id="out" alt="Finished print"><div id="copies" role="group" aria-label="Copies" hidden>Copies<button id="less" aria-label="One copy fewer">&minus;</button><span id="cn" role="status">1</span><button id="more" aria-label="One copy more">+</button><span id="cw"></span></div><div class="row"><button id="pdf" hidden>Save 4x6 PDF</button><button id="save" hidden>Save picture</button><button id="shr" hidden>Share or print</button><button id="prt" hidden>Print</button><button id="close">Close</button></div></dialog><div id="pages" aria-hidden="true"></div>
 <script>{
 const $=i=>document.getElementById(i),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const rng=s=>()=>{s=s*1664525+1013904223>>>0;return s/4294967296};
@@ -241,14 +242,24 @@ $('logo').onclick=()=>{$('logofile').value='';$('logofile').click()};$('logofile
 $('nologo').onclick=()=>{S.logo='';useLogo('')};$('reset').onclick=()=>{S={...DEF};logoImg=null;sync();say('Design reset.')};
 
 let blob,dl=null,url,base='kilombo-2027-test',lastKey='',lastBase='',shown='';const TITLE=document.title;const local=!window.claude&&self===top;
-if(window.claude?.use)claude.use('downloads').then(d=>{dl=d;$('save').hidden=!d}).catch(()=>{});
-if(local){$('save').hidden=false;$('prt').hidden=false}
+if(window.claude?.use)claude.use('downloads').then(d=>{dl=d;$('save').hidden=$('pdf').hidden=!d}).catch(()=>{});
+if(local){$('save').hidden=$('pdf').hidden=false;$('prt').hidden=false}
 
 $('get').onclick=async()=>{const N=slots();if(P.slice(0,N).some(p=>!p)){say('Fill the empty spots first, or choose a layout with fewer photos.');return}
  const o=mk(cv.width,cv.height);draw(o.getContext('2d'),true);const b=await new Promise(r=>o.toBlob(r,'image/jpeg',.95));const a=new Uint8Array(await b.arrayBuffer());if(a[6]==74&&a[7]==70){a[13]=1;a[14]=a[16]=1;a[15]=a[17]=44}
- blob=new Blob([a],{type:'image/jpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('out').src=url;const test=P.slice(0,N).some(p=>p.s),key=P.slice(0,N).map(p=>p.id).join();if(test)base='kilombo-2027-test';else if(key!==lastKey){lastKey=key;base='kilombo-2027-'+String(n).padStart(3,'0');n++}else base=lastBase;if(base!==shown){copies=1;shown=base}setCopies(copies);if(!test)lastBase=base;$('num').value=n;document.title=base;$('dt').textContent=test?'Test print with sample pictures':'Strip '+base.slice(-3)+' is ready';{let ok=false;try{ok=local&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[file()]})}catch(e){}$('shr').hidden=!ok;$('prt').hidden=!local||ok;$('copies').hidden=$('prt').hidden;if(ok)$('dn').textContent='Tap Share or print, then Print. Choose the number of copies on your phone\'s print screen.'}$('dlg').showModal();keep()};
+ blob=new Blob([a],{type:'image/jpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('out').src=url;const test=P.slice(0,N).some(p=>p.s),key=P.slice(0,N).map(p=>p.id).join();if(test)base='kilombo-2027-test';else if(key!==lastKey){lastKey=key;base='kilombo-2027-'+String(n).padStart(3,'0');n++}else base=lastBase;if(base!==shown){copies=1;shown=base}setCopies(copies);if(!test)lastBase=base;$('num').value=n;document.title=base;$('dt').textContent=test?'Test print with sample pictures':'Strip '+base.slice(-3)+' is ready';{let ok=false;try{ok=local&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[file()]})}catch(e){}$('shr').hidden=!ok;$('prt').hidden=!local||ok;$('copies').hidden=!local;if(ok)$('dn').textContent='Tap Share or print, then Print. Choose the number of copies on your phone\'s print screen.'}$('dlg').showModal();keep()};
 const file=()=>new File([blob],base+'.jpg',{type:'image/jpeg'});
-$('save').onclick=async()=>{const f=base+'.jpg';if(dl){try{await dl.save({filename:f,data:blob});$('dn').textContent='Saved as '+f}catch(e){$('dn').textContent='Not saved. Press and hold the picture to save it instead.'}}else{const a=document.createElement('a');a.href=url;a.download=f;a.click()}};
+async function saveAs(f,data){if(dl){try{await dl.save({filename:f,data});$('dn').textContent='Saved as '+f}catch(e){$('dn').textContent='Not saved. Press and hold the picture to save it instead.'}}else{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=f;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);$('dn').textContent='Saved as '+f+' in your downloads.'}}
+$('save').onclick=()=>saveAs(base+'.jpg',blob);
+/* a PDF whose page is exactly 4x6 in, one page per copy, that asks to be printed at actual size */
+async function makePdf(){const jpg=new Uint8Array(await blob.arrayBuffer()),one=S.layout=='1',[w,h]=one?[432,288]:[288,432],[iw,ih]=one?[1800,1200]:[1200,1800],enc=new TextEncoder,parts=[],at=[];let len=0;
+ const put=x=>{const b=typeof x=='string'?enc.encode(x):x;parts.push(b);len+=b.length},obj=(i,...x)=>{at[i]=len;put(i+' 0 obj\n');x.forEach(put);put('\nendobj\n')};
+ const draw=`q ${w} 0 0 ${h} 0 0 cm /I Do Q`,kids=Array.from({length:copies},(_,i)=>5+i);put('%PDF-1.7\n');
+ obj(1,'<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None/PickTrayByPDFSize true>>>>');obj(2,`<</Type/Pages/Count ${copies}/Kids[${kids.map(k=>k+' 0 R').join(' ')}]>>`);
+ obj(3,`<</Type/XObject/Subtype/Image/Width ${iw}/Height ${ih}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`,jpg,'\nendstream');obj(4,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream`);
+ for(const k of kids)obj(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I 3 0 R>>>>/Contents 4 0 R>>`);
+ const x=len,n=at.length;put(`xref\n0 ${n}\n0000000000 65535 f \n`+at.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+$('pdf').onclick=async()=>saveAs(base+'.pdf',await makePdf());
 $('shr').onclick=async()=>{try{await navigator.share({files:[file()]})}catch(e){}};
 let copies=1;const setCopies=v=>{copies=Math.max(1,Math.min(20,v));$('cn').textContent=copies;$('less').disabled=copies<2;$('more').disabled=copies>19;$('cw').textContent=S.layout=='1'?`${copies} sheet${copies>1?'s':''} of 4x6`:`${copies} sheet${copies>1?'s':''}, ${copies*2} strips`};
 $('less').onclick=()=>setCopies(copies-1);$('more').onclick=()=>setCopies(copies+1);
