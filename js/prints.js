@@ -4,7 +4,7 @@
   const form = document.getElementById('print-form');
   if (!form) return;
   // Web app address from Google Apps Script (Deploy > Web app). While empty, orders are closed.
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyWDnfwudfC-UnPQXV44H3VKqTzJuWIfSlxqo410LEn1k2FlMBfrEs8SIoV13p3sMf9/exec';
 
   // Prices in dollars. If you change them, also update the text in prints.html.
   const PRICE_4X6 = 1.5, MIN_ORDER = 5, HST = 0.13;   // prices are before HST
