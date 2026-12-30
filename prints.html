@@ -44,7 +44,7 @@
       <div class="wrap">
         <div>
           <h1 id="page-title" class="display">Print your photos</h1>
-          <p class="lead">Send us your photos, tell us the size, and pick up your prints at the studio.</p>
+          <p class="lead">Send us your photos and pick up your prints at the studio. 4x6 prints are $1.50 each, $5 minimum.</p>
           <div class="btn-row"><a class="btn" href="#order">Send photos</a></div>
         </div>
         <figure class="frame" style="margin:0"><img src="images/frame-2.jpg" alt="A sitter on a stool in front of a white backdrop, camera on a tripod in the foreground" width="310" height="390" /></figure>
@@ -58,10 +58,15 @@
           <h2 id="order-title" class="h2" style="margin-bottom:1.2rem">How it works</h2>
           <ol class="steps">
             <li><div><strong>Send your photos</strong><p>Up to 5 photos per order. You'll get an order number.</p></div></li>
-            <li><div><strong>We confirm</strong><p>We'll email you the price and when your prints will be ready.</p></div></li>
-            <li><div><strong>Pick them up</strong><p>At the studio, 1282 Dundas St. W, lower level. Bring your order number.</p></div></li>
+            <li><div><strong>Pay</strong><p>For 4x6, pay by Interac e-Transfer right after you order, or by debit or credit at pickup. For other sizes, we'll email you a price first.</p></div></li>
+            <li><div><strong>Pick them up</strong><p>We'll email you when they're ready. We're at 1282 Dundas St. W, lower level. Bring your order number.</p></div></li>
           </ol>
-          <p style="margin-top:1.6rem">Questions? DM <a class="textlink" href="https://www.instagram.com/kilombostudios/" target="_blank" rel="noopener">@kilombostudios</a> or email <a class="textlink" href="mailto:kilombophotostudios@gmail.com">kilombophotostudios@gmail.com</a>.</p>
+          <dl class="facts" style="margin-top:1.6rem">
+            <dt>4x6 glossy</dt><dd>$1.50 each</dd>
+            <dt>Minimum order</dt><dd>$5</dd>
+            <dt>Other sizes</dt><dd>We'll email you a price</dd>
+          </dl>
+          <p>Questions? DM <a class="textlink" href="https://www.instagram.com/kilombostudios/" target="_blank" rel="noopener">@kilombostudios</a> or email <a class="textlink" href="mailto:kilombophotostudios@gmail.com">kilombophotostudios@gmail.com</a>.</p>
         </div>
         <form class="form" id="print-form" action="https://formsubmit.co/kilombophotostudios@gmail.com" method="POST" enctype="multipart/form-data">
           <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -82,13 +87,16 @@
             <small id="p-help">JPEG or PNG. Send the originals, not screenshots, for the sharpest prints.</small>
             <div id="p-thumbs" class="print-thumbs"></div></div>
           <div class="form-row">
-            <div class="field"><label for="p-size">Print size</label><select id="p-size" name="Print Size" required><option value="">Select one</option><option>Photo booth strips (two 2x6 strips)</option><option>4x6</option><option>5x7</option><option>8x10</option><option>Not sure yet</option></select></div>
+            <div class="field"><label for="p-size">Print size</label><select id="p-size" name="Print Size" required><option value="">Select one</option><option>Photo booth strips (two 2x6 strips)</option><option value="4x6">4x6 ($1.50 each)</option><option>5x7</option><option>8x10</option><option>Not sure yet</option></select></div>
             <div class="field"><label for="p-copies">Copies of each</label><input id="p-copies" type="number" name="Copies of Each" min="1" max="100" value="1" required /></div>
           </div>
           <div class="field"><label for="p-ticket">Photo booth ticket number (if you have one)</label><input id="p-ticket" type="text" name="Ticket Number" maxlength="30" /></div>
           <div class="field"><label for="p-msg">Anything else?</label><textarea id="p-msg" name="Message" placeholder="Different sizes for different photos, cropping, black and white, a date you need them by…"></textarea></div>
+          <div class="field"><label for="p-pay">How would you like to pay?</label><select id="p-pay" name="Payment" required><option value="">Select one</option><option value="Interac e-Transfer">Interac e-Transfer now</option><option value="At pickup">Debit or credit at pickup</option></select></div>
+          <input type="hidden" name="Total" id="p-total-field" />
+          <p class="print-total" id="p-total" role="status" aria-live="polite">Add photos and choose a size to see your total.</p>
           <label class="print-ok"><input type="checkbox" name="Permission" value="Yes" required /> <span>These are my photos, or I have permission to print them.</span></label>
-          <button type="submit" class="btn">Send photos</button>
+          <button type="submit" class="btn">Place order</button>
           <p class="form-status" role="status" aria-live="polite" hidden></p>
         </form>
       </div>

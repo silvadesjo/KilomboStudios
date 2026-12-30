@@ -3,6 +3,8 @@
 (function () {
   const form = document.getElementById('print-form');
   if (!form) return;
+  // Prices in dollars. If you change them, also update the text in prints.html.
+  const PRICE_4X6 = 1.5, MIN_ORDER = 5;
   const MAX = 5, BUDGET = 8.5 * 1024 * 1024;
   const picker = document.getElementById('p-files'), thumbs = document.getElementById('p-thumbs');
   const status = form.querySelector('.form-status'), btn = form.querySelector('button[type="submit"]');
@@ -10,7 +12,24 @@
 
   const say = (text, ok) => { status.hidden = !text; status.className = 'form-status ' + (ok ? 'ok' : 'err'); status.textContent = text; };
 
+  const sizeBox = document.getElementById('p-size'), copiesBox = document.getElementById('p-copies'), totalBox = document.getElementById('p-total');
+  const money = (n) => '$' + n.toFixed(2);
+
+  // null until there is enough to price; total is 0 for sizes quoted by email
+  function quote() {
+    const copies = Math.floor(+copiesBox.value);
+    if (!photos.length || !sizeBox.value || !(copies >= 1)) return null;
+    const prints = photos.length * copies;
+    if (sizeBox.value !== '4x6') return { prints, total: 0, text: "We'll email you a price before you pay.", record: 'To be quoted (' + prints + ')' };
+    const sum = prints * PRICE_4X6, total = Math.max(MIN_ORDER, sum), n = prints + (prints > 1 ? ' prints' : ' print');
+    return { prints, total, text: 'Total: ' + money(total) + ' for ' + n + (sum < MIN_ORDER ? ' ($5 minimum order)' : ''), record: money(total) + ' (' + n + ')' };
+  }
+  function showTotal() { const q = quote(); totalBox.textContent = q ? q.text : 'Add photos and choose a size to see your total.'; }
+  sizeBox.addEventListener('change', showTotal);
+  copiesBox.addEventListener('input', showTotal);
+
   function draw() {
+    showTotal();
     thumbs.replaceChildren(...photos.map((p, i) => {
       const box = document.createElement('div'), img = new Image(), x = document.createElement('button');
       img.src = p.url; img.alt = 'Photo ' + (i + 1);
@@ -77,8 +96,10 @@
         form.append(input);
       }
       document.getElementById('p-order').value = order;
+      const q = quote();
+      document.getElementById('p-total-field').value = q.record;
       form.elements._subject.value = 'Print order ' + order + ' \u2014 ' + form.elements['First Name'].value.trim() + ' ' + form.elements['Last Name'].value.trim();
-      form.elements._next.value = 'https://kilombostudios.ca/prints-confirmed.html?order=' + order;
+      form.elements._next.value = 'https://kilombostudios.ca/prints-confirmed.html?order=' + order + '&total=' + q.total.toFixed(2) + '&pay=' + (form.elements.Payment.value === 'At pickup' ? 'pickup' : 'etransfer');
       form.submit();
     } catch (err) {
       reset();
@@ -86,6 +107,6 @@
     }
   });
 
-  function reset() { btn.disabled = false; btn.textContent = 'Send photos'; form.querySelectorAll('.sent-file').forEach(n => n.remove()); }
+  function reset() { btn.disabled = false; btn.textContent = 'Place order'; form.querySelectorAll('.sent-file').forEach(n => n.remove()); }
   window.addEventListener('pageshow', (e) => { if (e.persisted) { reset(); say(''); } });
 })();

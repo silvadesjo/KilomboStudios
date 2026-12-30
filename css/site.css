@@ -395,3 +395,5 @@ mark { background: #DCD0FF; color: var(--ink); padding: 1px 5px; }
 .print-thumbs button { width: 100%; min-height: 40px; border: 0; background: none; font: 400 0.85rem var(--mono); text-decoration: underline; color: var(--ink); cursor: pointer; }
 .print-ok { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; }
 .print-ok input { width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: var(--black); }
+.print-total { font: 700 1.05rem var(--mono); padding: 14px 16px; border: 3px solid var(--black); margin: 0 0 18px; }
+.form > p.print-total { color: var(--ink); }
