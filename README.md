@@ -16,7 +16,7 @@ Live at **kilombostudios.ca** (GitHub Pages, deployed from the `main` branch).
 | `book-a-shoot.html` | How booking works (`#how`), photo session request form (`#request`) |
 | `booking-confirmed.html` | Confirmation page shown after a photo session request (not indexed) |
 | `book.html` | Rates and memberships (`#rates`), booking request form (`#request`) |
-| `prints.html` | Print orders: customers upload up to 5 photos, sent to studios@kilombostudios.ca with an order number. 4x6 price, minimum and HST rate are at the top of `js/prints.js` and in the page text |
+| `prints.html` | Print orders: customers upload up to 5 photos, sent with an order number to a Google Apps Script web app (address in `ENDPOINT`, `js/prints.js`), which saves them to Drive and a Sheet and emails studios@kilombostudios.ca. 4x6 price, minimum and HST rate are at the top of `js/prints.js` and in the page text |
 | `prints-confirmed.html` | Confirmation page after a print order, shows the order number (not indexed) |
 | `events.html` | Redirects old links to `workshops.html#past` |
 | `Joyce/index.html` | Joyce Silva's film photography portfolio for hotel and tourism clients, live at kilombostudios.ca/Joyce/ (photos in `Joyce/images/`) |

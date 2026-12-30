@@ -1,8 +1,11 @@
-// Print orders (prints.html): shrinks photos to fit FormSubmit's 10 MB email limit,
-// gives each order a number, then posts the form to the studio inbox.
+// Print orders (prints.html): shrinks the photos, gives each order a number, then sends it
+// to the studio's Google Apps Script, which saves it to Drive and a Sheet and emails the studio.
 (function () {
   const form = document.getElementById('print-form');
   if (!form) return;
+  // Web app address from Google Apps Script (Deploy > Web app). While empty, orders are closed.
+  const ENDPOINT = '';
+
   // Prices in dollars. If you change them, also update the text in prints.html.
   const PRICE_4X6 = 1.5, MIN_ORDER = 5, HST = 0.13;   // prices are before HST
   const MAX = 5, BUDGET = 8.5 * 1024 * 1024;
@@ -80,34 +83,33 @@
     return 'KP-' + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + [...r].map(n => A[n % A.length]).join('');
   };
 
+  const toBase64 = (blob) => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result.split(',')[1]); f.onerror = no; f.readAsDataURL(blob); });
+  let order = '';   // kept after a failed try, so trying again can't create a second order
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (form.elements._honey.value || btn.disabled) return;   // a bot, or a second tap
+    if (btn.disabled) return;
     if (!photos.length) { say('Add at least one photo first.'); picker.focus(); return; }
+    if (!ENDPOINT) { say('Online orders open soon. For now, email your photos to studios@kilombostudios.ca with the size and number of copies.'); return; }
     btn.disabled = true; btn.textContent = 'Sending\u2026';
     say('Sending your photos. This can take a minute, so keep this page open.', true);
     try {
-      const order = orderNumber(), limit = BUDGET / photos.length;
-      form.querySelectorAll('.sent-file').forEach(n => n.remove());
-      for (let i = 0; i < photos.length; i++) {
-        const blob = await fit(photos[i], limit), ext = blob.type === 'image/png' ? 'png' : 'jpg';
-        const bag = new DataTransfer(), input = document.createElement('input');
-        bag.items.add(new File([blob], order + '_' + (i + 1) + '.' + ext, { type: blob.type }));
-        input.type = 'file'; input.name = 'Photo ' + (i + 1); input.className = 'sent-file'; input.hidden = true; input.files = bag.files;
-        form.append(input);
-      }
-      document.getElementById('p-order').value = order;
-      const q = quote();
-      document.getElementById('p-total-field').value = q.record;
-      form.elements._subject.value = 'Print order ' + order + ' \u2014 ' + form.elements['First Name'].value.trim() + ' ' + form.elements['Last Name'].value.trim();
-      form.elements._next.value = 'https://kilombostudios.ca/prints-confirmed.html?order=' + order + '&total=' + q.total.toFixed(2) + '&pay=' + (form.elements.Payment.value === 'At pickup' ? 'pickup' : 'etransfer');
-      form.submit();
+      order = order || orderNumber();
+      const q = quote(), limit = BUDGET / photos.length, sent = [];
+      for (const p of photos) { const blob = await fit(p, limit); sent.push({ type: blob.type, data: await toBase64(blob) }); }
+      const fields = Object.fromEntries(new FormData(form).entries()), trap = fields._honey;
+      delete fields._honey;
+      Object.assign(fields, { 'Order Number': order, Total: q.record });
+      // Plain text keeps the browser from sending a pre-check that Apps Script can't answer.
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ form: 'print', trap, fields, photos: sent }) });
+      if (!(await res.json()).ok) throw new Error('refused');
+      location.href = 'prints-confirmed.html?order=' + order + '&total=' + q.total.toFixed(2) + '&pay=' + (fields.Payment === 'At pickup' ? 'pickup' : 'etransfer');
     } catch (err) {
       reset();
-      say('That didn\u2019t go through. Try fewer photos, or email them to studios@kilombostudios.ca.');
+      say('That didn\u2019t go through. Try again, or email your photos to studios@kilombostudios.ca.');
     }
   });
 
-  function reset() { btn.disabled = false; btn.textContent = 'Place order'; form.querySelectorAll('.sent-file').forEach(n => n.remove()); }
-  window.addEventListener('pageshow', (e) => { if (e.persisted) { reset(); say(''); } });
+  function reset() { btn.disabled = false; btn.textContent = 'Place order'; }
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { order = ''; reset(); say(''); } });
 })();
