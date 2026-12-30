@@ -382,3 +382,16 @@ mark { background: #DCD0FF; color: var(--ink); padding: 1px 5px; }
 .pick:hover .h3 { text-decoration: underline; text-decoration-color: var(--violet); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .page-head .frame.sheet, .frame.sheet { aspect-ratio: auto; align-self: start; }
 @media (max-width: 720px) { .picks { grid-template-columns: 1fr; } .subnav .wrap { flex-wrap: wrap; gap: 0 1.2rem; } .page-head .frame.sheet { max-width: none; } }
+
+/* Print orders (prints.html) */
+.field small { font-size: 0.9rem; color: var(--ink-soft); }
+.print-pick { position: relative; align-items: flex-start; }
+.print-pick strong { font: 700 0.85rem var(--mono); }
+.print-pick input[type="file"] { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; }
+.print-pick input[type="file"]:focus-visible + .btn { outline: 3px solid var(--violet); outline-offset: 2px; }
+.print-thumbs { display: flex; flex-wrap: wrap; gap: 10px; }
+.print-thumbs div { width: 96px; }
+.print-thumbs img { width: 96px; height: 96px; object-fit: cover; border: 3px solid var(--black); display: block; }
+.print-thumbs button { width: 100%; min-height: 40px; border: 0; background: none; font: 400 0.85rem var(--mono); text-decoration: underline; color: var(--ink); cursor: pointer; }
+.print-ok { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; }
+.print-ok input { width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: var(--black); }

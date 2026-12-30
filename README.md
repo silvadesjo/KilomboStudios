@@ -16,6 +16,8 @@ Live at **kilombostudios.ca** (GitHub Pages, deployed from the `main` branch).
 | `book-a-shoot.html` | How booking works (`#how`), photo session request form (`#request`) |
 | `booking-confirmed.html` | Confirmation page shown after a photo session request (not indexed) |
 | `book.html` | Rates and memberships (`#rates`), booking request form (`#request`) |
+| `prints.html` | Print orders: customers upload up to 5 photos, sent to the studio Gmail with an order number (`js/prints.js`) |
+| `prints-confirmed.html` | Confirmation page after a print order, shows the order number (not indexed) |
 | `events.html` | Redirects old links to `workshops.html#past` |
 | `Joyce/index.html` | Joyce Silva's film photography portfolio for hotel and tourism clients, live at kilombostudios.ca/Joyce/ (photos in `Joyce/images/`) |
 | `Photobooth/index.html` | Kilombo Photo Booth: makes print-ready 4x6 photo strips, live at kilombostudios.ca/Photobooth/ (self-contained, not in the menu) |

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photos received — Kilombo Studios</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Your print order at Kilombo Studios has been received." />
+  <meta property="og:title" content="Photos received — Kilombo Studios" />
+  <meta property="og:description" content="Your print order at Kilombo Studios has been received." />
+  <meta property="og:image" content="https://kilombostudios.ca/images/frame-2.jpg" />
+  <meta name="theme-color" content="#F0EFEA" />
+  <link rel="canonical" href="https://kilombostudios.ca/prints-confirmed" />
+  <link rel="preload" href="fonts/galindo-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/site.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topline">
+    <div class="wrap">
+      <a href="https://www.google.com/maps/search/?api=1&query=1282+Dundas+St+W,+Toronto,+ON" target="_blank" rel="noopener">1282 Dundas St. W</a>
+      <a href="french-conversation-circle.html">French circle: Sundays, 2pm</a>
+    </div>
+  </div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-brand" href="index.html">Kilombo Studios</a>
+      <ul class="nav-links">
+        <li><a href="workshops.html">Workshops</a></li>
+        <li><a href="pricing.html">Headshots</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a class="btn btn--small" href="book.html">Book a studio</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="wrap">
+        <div>
+          <h1 id="page-title" class="display">Photos received</h1>
+          <p class="lead" id="order-line">Thank you! Your print order is on its way to us.</p>
+          <div class="btn-row"><a class="btn" href="prints.html">Send more photos</a><a class="btn btn--ghost" href="index.html">Home</a></div>
+        </div>
+        <figure class="frame" style="margin:0"><img src="images/frame-2.jpg" alt="A sitter on a stool in front of a white backdrop, camera on a tripod in the foreground" width="310" height="390" /></figure>
+      </div>
+    </section>
+    <div class="hide-band hide-bg" role="presentation"></div>
+    <section class="section" aria-labelledby="next-title">
+      <div class="wrap">
+        <h2 id="next-title" class="h2" style="margin-bottom:1.2rem">What happens next</h2>
+        <ol class="steps">
+          <li><div><strong>Watch your inbox</strong><p>We'll email you from kilombophotostudios@gmail.com with the price and pickup time. Check your spam folder if you don't see it.</p></div></li>
+          <li><div><strong>Pick up your prints</strong><p>1282 Dundas St. W, lower level. Bring your order number.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="footer hide-bg">
+    <div class="wrap">
+      <div class="footer-card" id="newsletter">
+        <h2 class="h2">Hear about workshops first.</h2>
+        <p>New workshops, open calls and studio news, about once a month.</p>
+        <form class="newsletter" data-form="newsletter" data-subject="Newsletter sign-up — Kilombo website">
+          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="hp-field" for="nl-email">Email address</label>
+          <input id="nl-email" type="email" name="email" placeholder="your@email.com" required />
+          <button class="btn" type="submit">Sign me up</button>
+        </form>
+        <p class="form-status" role="status" aria-live="polite" hidden></p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div class="wrap">
+        <span class="footer-brand">Kilombo Studios</span>
+        <ul>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="pricing.html">Headshots</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="book.html">Book a studio</a></li>
+          <li><a href="mailto:kilombophotostudios@gmail.com">Email</a></li>
+          <li><a href="https://www.instagram.com/kilombostudios/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+        <span>1282 Dundas St. W, Toronto &copy; 2026</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+  <script>
+    (function () {
+      const n = new URLSearchParams(location.search).get('order');
+      if (/^KP-\d{4}-[A-Z0-9]{4}$/.test(n || '')) document.getElementById('order-line').textContent = 'Thank you! Your order number is ' + n + '. Take a screenshot or write it down for pickup.';
+    })();
+  </script>
+</body>
+</html>

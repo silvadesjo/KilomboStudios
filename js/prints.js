@@ -1,0 +1,91 @@
+// Print orders (prints.html): shrinks photos to fit FormSubmit's 10 MB email limit,
+// gives each order a number, then posts the form to the studio inbox.
+(function () {
+  const form = document.getElementById('print-form');
+  if (!form) return;
+  const MAX = 5, BUDGET = 8.5 * 1024 * 1024;
+  const picker = document.getElementById('p-files'), thumbs = document.getElementById('p-thumbs');
+  const status = form.querySelector('.form-status'), btn = form.querySelector('button[type="submit"]');
+  let photos = [];
+
+  const say = (text, ok) => { status.hidden = !text; status.className = 'form-status ' + (ok ? 'ok' : 'err'); status.textContent = text; };
+
+  function draw() {
+    thumbs.replaceChildren(...photos.map((p, i) => {
+      const box = document.createElement('div'), img = new Image(), x = document.createElement('button');
+      img.src = p.url; img.alt = 'Photo ' + (i + 1);
+      x.type = 'button'; x.textContent = 'Remove'; x.setAttribute('aria-label', 'Remove photo ' + (i + 1));
+      x.onclick = () => { URL.revokeObjectURL(p.url); photos = photos.filter(q => q !== p); draw(); };
+      box.append(img, x);
+      return box;
+    }));
+  }
+
+  const open = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+
+  picker.addEventListener('change', async () => {
+    const files = [...picker.files];
+    picker.value = '';
+    let bad = 0, extra = 0;
+    for (const file of files) {
+      if (photos.length >= MAX) { extra++; continue; }
+      const url = URL.createObjectURL(file);
+      try { await open(url); photos.push({ file, url }); } catch (e) { URL.revokeObjectURL(url); bad++; }
+    }
+    draw();
+    say(bad ? bad + (bad > 1 ? ' files' : ' file') + ' could not be opened. Please use JPEG or PNG.' : extra ? 'Up to 5 photos per order. Send a second order for the rest.' : '');
+  });
+
+  // Keep the original if it fits its share of the limit; otherwise save a smaller JPEG that still prints well.
+  async function fit(p, limit) {
+    if (p.file.size <= limit && p.file.type !== 'image/webp') return p.file;
+    const img = await open(p.url);
+    let side = 3600, quality = 0.92, blob;
+    for (let n = 0; n < 9; n++) {
+      const s = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
+      blob = await new Promise(r => c.toBlob(r, 'image/jpeg', quality));
+      if (blob && blob.size <= limit) return blob;
+      if (quality > 0.84) quality -= 0.05; else side = Math.round(side * 0.82);
+    }
+    throw new Error('too big');
+  }
+
+  const orderNumber = () => {
+    const d = new Date(), A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(4));
+    return 'KP-' + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + [...r].map(n => A[n % A.length]).join('');
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.elements._honey.value || btn.disabled) return;   // a bot, or a second tap
+    if (!photos.length) { say('Add at least one photo first.'); picker.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Sending\u2026';
+    say('Sending your photos. This can take a minute, so keep this page open.', true);
+    try {
+      const order = orderNumber(), limit = BUDGET / photos.length;
+      form.querySelectorAll('.sent-file').forEach(n => n.remove());
+      for (let i = 0; i < photos.length; i++) {
+        const blob = await fit(photos[i], limit), ext = blob.type === 'image/png' ? 'png' : 'jpg';
+        const bag = new DataTransfer(), input = document.createElement('input');
+        bag.items.add(new File([blob], order + '_' + (i + 1) + '.' + ext, { type: blob.type }));
+        input.type = 'file'; input.name = 'Photo ' + (i + 1); input.className = 'sent-file'; input.hidden = true; input.files = bag.files;
+        form.append(input);
+      }
+      document.getElementById('p-order').value = order;
+      form.elements._subject.value = 'Print order ' + order + ' \u2014 ' + form.elements['First Name'].value.trim() + ' ' + form.elements['Last Name'].value.trim();
+      form.elements._next.value = 'https://kilombostudios.ca/prints-confirmed.html?order=' + order;
+      form.submit();
+    } catch (err) {
+      reset();
+      say('That didn\u2019t go through. Try fewer photos, or email them to kilombophotostudios@gmail.com.');
+    }
+  });
+
+  function reset() { btn.disabled = false; btn.textContent = 'Send photos'; form.querySelectorAll('.sent-file').forEach(n => n.remove()); }
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { reset(); say(''); } });
+})();
