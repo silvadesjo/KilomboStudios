@@ -18,7 +18,7 @@ Live at **kilombostudios.ca** (GitHub Pages, deployed from the `main` branch).
 | `book.html` | Rates and memberships (`#rates`), booking request form (`#request`) |
 | `events.html` | Redirects old links to `workshops.html#past` |
 | `Joyce/index.html` | Joyce Silva's film photography portfolio for hotel and tourism clients, live at kilombostudios.ca/Joyce/ (photos in `Joyce/images/`) |
-| `Photobooth/index.html` | Kilombo Photo booth: makes print-ready 4x6 photo strips, live at kilombostudios.ca/Photobooth/ (self-contained, not in the menu) |
+| `Photobooth/index.html` | Kilombo Photo Booth: makes print-ready 4x6 photo strips, live at kilombostudios.ca/Photobooth/ (self-contained, not in the menu) |
 | `photobooth.html` | Sends the lowercase address /photobooth to `Photobooth/` |
 
 Shared files: `css/site.css` (all styles), `js/site.js` (forms and the hero animation),
