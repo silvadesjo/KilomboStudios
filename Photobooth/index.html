@@ -43,6 +43,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 #edit .row{flex-wrap:nowrap;gap:8px;margin-top:4px}#edit .row button{flex:1 1 auto;padding:8px 6px;font-size:15px}
 .editing h1{display:none}.editing{justify-content:flex-start}.editing #sheet{max-height:max(260px,calc(100svh - 320px));touch-action:none;cursor:grab}
 @media(min-width:820px){.editing #sheet{max-height:max(260px,calc(100svh - 420px))}}
+#camsay{font-size:15px;text-align:center;max-width:46ch}.editing #cam,.editing #camsay{display:none}
 #msg{min-height:24px;text-align:center;font-size:15px}
 </style>
 <section class="stage" aria-label="Your print">
@@ -55,6 +56,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 <canvas id="sheet" width="1200" height="1800" role="img" aria-label="Preview of the 4 by 6 print. Tap a photo to adjust it."></canvas>
 <p id="msg" role="status">Sample pictures shown. Add yours to replace them.</p>
 <div class="row"><button id="add" class="go">Add photos</button><button id="get">Get the print</button><button id="next">Next guests</button></div>
+<div class="row" id="cam" hidden><button id="link">Connect camera folder</button><button id="skip" hidden>Clear waiting</button></div>
+<p id="camsay" role="status" hidden></p>
 <input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
 </section>
 <style>
@@ -71,6 +74,7 @@ label.f{display:grid;gap:4px;font-weight:600;font-size:15px}
 <div><h2>Filter</h2><div class="pick" id="filters"></div>
 <label class="f" style="margin-top:14px">Print brightness<input type="range" id="bright" min="-30" max="50" value="0"></label></div>
 <div><h2>Photos</h2><div class="row" id="slots"></div>
+<p class="note" id="nocam" hidden style="margin-top:10px">To bring photos in from your camera automatically, open kilombostudios.ca/Photobooth in Chrome or Edge on a computer.</p>
 </div>
 <div><h2>Layout</h2><div class="row" id="layouts"></div>
 <label class="c" style="margin-top:8px"><input type="checkbox" id="diff">Use different photos on the second strip</label></div>
@@ -237,6 +241,22 @@ $('save').onclick=async()=>{const f=`kilombo-2027-${String(n-1).padStart(3,'0')}
 $('shr').onclick=async()=>{try{await navigator.share({files:[file()]})}catch(e){}};
 $('prt').onclick=()=>{const L=S.layout=='1',a=L?'6in':'4in',b=L?'4in':'6in';$('pg').textContent=`@media print{@page{size:${a} ${b};margin:0}:root{--pw:${a};--ph:${b}}}`;document.body.classList.add('p');window.print();document.body.classList.remove('p')};
 $('close').onclick=()=>$('dlg').close();
+/* camera folder: checks a folder on this computer and puts each new JPEG in the next empty spot */
+let dir=null,seen=new Set,sizes={},wait=[],busy=false,timer=0,rawAt=0,jpgAt=0,gen=0;
+const free=()=>P.findIndex((p,j)=>j<slots()&&(!p||p.s)),camsay=t=>{$('camsay').textContent=t;$('camsay').hidden=!t};
+async function walk(d,pre,deep,out){for await(const [k,h] of d.entries()){if(k[0]=='.')continue;if(h.kind=='file')out.push([pre+k,h]);else if(deep)await walk(h,pre+k+'/',deep-1,out)}return out}
+function camState(){if(!dir)return;$('skip').hidden=!wait.length;camsay(wait.length&&free()<0?`Strip is full. ${wait.length} new photo${wait.length>1?'s are':' is'} waiting for the next guests.`:rawAt>jpgAt?'The camera is sending RAW files. Set it to JPEG so they can be used.':`Watching "${dir.name}". New photos appear by themselves.`)}
+async function look(){if(!dir||busy)return;busy=true;const g=gen;try{const fresh=[];for(const [k,h] of await walk(dir,'',2,[])){if(seen.has(k))continue;if(!/\.jpe?g$/i.test(k)){seen.add(k);if(/\.(arw|raw|dng)$/i.test(k))rawAt=Date.now();continue}
+   const f=await h.getFile();if(!f.size||sizes[k]!==f.size){sizes[k]=f.size;continue}seen.add(k);delete sizes[k];jpgAt=Date.now()+1;fresh.push({h,t:f.lastModified,k,tries:0})}
+  if(g!==gen)return;fresh.sort((a,b)=>a.t-b.t||(a.k<b.k?-1:1));wait.push(...fresh);
+  while(wait.length&&free()>=0){const w=wait[0];let o;try{o=await load(await w.h.getFile())}catch(e){if(g!==gen)return;if(++w.tries>4){wait.shift();say('One photo from the camera could not be opened.');continue}break}
+   if(g!==gen)return;if(wait[0]!==w)continue;wait.shift();if(P.some(p=>p&&p.s))P=P.map(p=>p&&p.s?null:p);const i=free();if(i<0){wait.unshift(w);break}P[i]=newP(o);undo=null;$('next').textContent='Next guests';const left=P.slice(0,slots()).filter(p=>!p).length;say(left?`${left} more to go.`:'All set. Tap Get the print, then Next guests.');sync()}
+  camState()}catch(e){if(g===gen){unlink();camsay('The camera folder can no longer be read. Connect it again.')}}finally{busy=false}}
+function unlink(){gen++;clearInterval(timer);dir=null;wait=[];$('link').textContent='Connect camera folder';$('skip').hidden=true;camsay('')}
+$('link').onclick=async()=>{if(dir){unlink();return}let d;try{d=await showDirectoryPicker({id:'kilombo-camera'})}catch(e){if(e.name!='AbortError')camsay('That folder could not be opened. Try another one, such as a new folder in Pictures.');return}
+ try{seen=new Set((await walk(d,'',2,[])).map(x=>x[0]))}catch(e){camsay('That folder could not be read. Try another one.');return}sizes={};wait=[];rawAt=jpgAt=0;gen++;dir=d;$('link').textContent='Disconnect camera';camState();clearInterval(timer);timer=setInterval(look,1000)};
+$('skip').onclick=()=>{wait=[];camState()};addEventListener('visibilitychange',look);
+{const can=local&&'showDirectoryPicker' in window;$('cam').hidden=!can;$('nocam').hidden=can}
 if(S.logo)useLogo(S.logo);sync();
 Promise.all(['40px "Bowlby One"','40px Yellowtail','600 40px "Work Sans"'].map(f=>document.fonts.load(f))).then(sync,()=>{});
 }</script></body></html>
