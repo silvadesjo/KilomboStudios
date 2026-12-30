@@ -103,7 +103,7 @@
       form.submit();
     } catch (err) {
       reset();
-      say('That didn\u2019t go through. Try fewer photos, or email them to kilombophotostudios@gmail.com.');
+      say('That didn\u2019t go through. Try fewer photos, or email them to studios@kilombostudios.ca.');
     }
   });
 
