@@ -4,7 +4,7 @@
   const form = document.getElementById('print-form');
   if (!form) return;
   // Prices in dollars. If you change them, also update the text in prints.html.
-  const PRICE_4X6 = 1.5, MIN_ORDER = 5;
+  const PRICE_4X6 = 1.5, MIN_ORDER = 5, HST = 0.13;   // prices are before HST
   const MAX = 5, BUDGET = 8.5 * 1024 * 1024;
   const picker = document.getElementById('p-files'), thumbs = document.getElementById('p-thumbs');
   const status = form.querySelector('.form-status'), btn = form.querySelector('button[type="submit"]');
@@ -21,8 +21,9 @@
     if (!photos.length || !sizeBox.value || !(copies >= 1)) return null;
     const prints = photos.length * copies;
     if (sizeBox.value !== '4x6') return { prints, total: 0, text: "We'll email you a price before you pay.", record: 'To be quoted (' + prints + ')' };
-    const sum = prints * PRICE_4X6, total = Math.max(MIN_ORDER, sum), n = prints + (prints > 1 ? ' prints' : ' print');
-    return { prints, total, text: 'Total: ' + money(total) + ' for ' + n + (sum < MIN_ORDER ? ' ($5 minimum order)' : ''), record: money(total) + ' (' + n + ')' };
+    const sum = prints * PRICE_4X6, before = Math.max(MIN_ORDER, sum), n = prints + (prints > 1 ? ' prints' : ' print');
+    const tax = Math.round(Math.round(before * 100) * HST) / 100, total = before + tax;   // rounded to the cent
+    return { prints, total, text: 'Total: ' + money(total) + ' for ' + n + '. ' + (sum < MIN_ORDER ? money(before) + ' minimum' : money(before)) + ' + ' + money(tax) + ' HST.', record: money(total) + ' (' + n + ': ' + money(before) + ' + ' + money(tax) + ' HST)' };
   }
   function showTotal() { const q = quote(); totalBox.textContent = q ? q.text : 'Add photos and choose a size to see your total.'; }
   sizeBox.addEventListener('change', showTotal);
