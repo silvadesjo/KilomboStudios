@@ -20,7 +20,7 @@ button,.file{font:600 16px/1.2 "Work Sans",system-ui,sans-serif;min-height:46px;
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid #2f7df6;outline-offset:3px}
-input[type=text]{width:100%;font:16px "Work Sans",sans-serif;min-height:46px;padding:8px 12px;border:2px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=text],input[type=number]{width:100%;font:16px "Work Sans",sans-serif;min-height:46px;padding:8px 12px;border:2px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
 input[type=range]{width:100%;min-height:36px;accent-color:var(--hot)}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot);flex:none}
 .row{display:flex;flex-wrap:wrap;gap:10px}
@@ -87,6 +87,8 @@ label.f{display:grid;gap:4px;font-weight:600;font-size:15px}
 <p class="note">A logo with a transparent background is recoloured to match the border.</p>
 <input id="logofile" type="file" accept="image/png,image/jpeg,image/webp" hidden></div>
 <div><h2>Printing</h2>
+<label class="f">Next strip number<input type="number" id="num" min="1" max="9999" step="1" inputmode="numeric" style="max-width:140px"></label>
+<p class="note">Files and PDFs are named kilombo-2027-001, 002 and so on.</p>
 <label class="c"><input type="checkbox" id="safe">Leave extra room at the edges for borderless printing</label>
 <label class="c"><input type="checkbox" id="ticks">Show cut marks at the top and bottom</label>
 <p class="note">Print at 4 x 6 in, borderless, on glossy photo paper. Then cut straight down the middle for two 2 x 6 strips.</p>
@@ -229,23 +231,24 @@ function useLogo(url){if(!url){logoImg=null;sync();return}const i=new Image;i.on
 $('logo').onclick=()=>{$('logofile').value='';$('logofile').click()};$('logofile').onchange=e=>{const f=e.target.files[0];if(f){const r=new FileReader;r.onload=()=>useLogo(r.result);r.readAsDataURL(f)}};
 $('nologo').onclick=()=>{S.logo='';useLogo('')};$('reset').onclick=()=>{S={...DEF};logoImg=null;sync();say('Design reset.')};
 
-let blob,dl=null,url;const local=!window.claude&&self===top;
+let blob,dl=null,url,base='kilombo-2027-test',lastKey='',lastBase='';const TITLE=document.title;const local=!window.claude&&self===top;
 if(window.claude?.use)claude.use('downloads').then(d=>{dl=d;$('save').hidden=!d}).catch(()=>{});
 if(local){$('save').hidden=false;$('prt').hidden=false}
 
 $('get').onclick=async()=>{const N=slots();if(P.slice(0,N).some(p=>!p)){say('Fill the empty spots first, or choose a layout with fewer photos.');return}
  const o=mk(cv.width,cv.height);draw(o.getContext('2d'),true);const b=await new Promise(r=>o.toBlob(r,'image/jpeg',.95));const a=new Uint8Array(await b.arrayBuffer());if(a[6]==74&&a[7]==70){a[13]=1;a[14]=a[16]=1;a[15]=a[17]=44}
- blob=new Blob([a],{type:'image/jpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('out').src=url;$('dt').textContent=P.slice(0,N).some(p=>p.s)?'Test print with sample pictures':'Your print is ready';{let ok=false;try{ok=local&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[file()]})}catch(e){}$('shr').hidden=!ok;$('prt').hidden=!local||ok}$('dlg').showModal();n++;keep()};
-const file=()=>new File([blob],`kilombo-2027-${String(Math.max(1,n-1)).padStart(3,'0')}.jpg`,{type:'image/jpeg'});
-$('save').onclick=async()=>{const f=`kilombo-2027-${String(n-1).padStart(3,'0')}.jpg`;if(dl){try{await dl.save({filename:f,data:blob});$('dn').textContent='Saved as '+f}catch(e){$('dn').textContent='Not saved. Press and hold the picture to save it instead.'}}else{const a=document.createElement('a');a.href=url;a.download=f;a.click()}};
+ blob=new Blob([a],{type:'image/jpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('out').src=url;const test=P.slice(0,N).some(p=>p.s),key=P.slice(0,N).map(p=>p.id).join();if(test)base='kilombo-2027-test';else if(key!==lastKey){lastKey=key;base='kilombo-2027-'+String(n).padStart(3,'0');n++}else base=lastBase;if(!test)lastBase=base;$('num').value=n;document.title=base;$('dt').textContent=test?'Test print with sample pictures':'Strip '+base.slice(-3)+' is ready';{let ok=false;try{ok=local&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[file()]})}catch(e){}$('shr').hidden=!ok;$('prt').hidden=!local||ok}$('dlg').showModal();keep()};
+const file=()=>new File([blob],base+'.jpg',{type:'image/jpeg'});
+$('save').onclick=async()=>{const f=base+'.jpg';if(dl){try{await dl.save({filename:f,data:blob});$('dn').textContent='Saved as '+f}catch(e){$('dn').textContent='Not saved. Press and hold the picture to save it instead.'}}else{const a=document.createElement('a');a.href=url;a.download=f;a.click()}};
 $('shr').onclick=async()=>{try{await navigator.share({files:[file()]})}catch(e){}};
 $('prt').onclick=()=>{const L=S.layout=='1',a=L?'6in':'4in',b=L?'4in':'6in';$('pg').textContent=`@media print{@page{size:${a} ${b};margin:0}:root{--pw:${a};--ph:${b}}}`;document.body.classList.add('p');window.print();document.body.classList.remove('p')};
-$('close').onclick=()=>$('dlg').close();
+$('close').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>{document.title=TITLE});
+$('num').value=n;$('num').onchange=e=>{n=Math.max(1,Math.min(9999,Math.floor(+e.target.value)||1));e.target.value=n;lastKey='';keep()};
 /* camera folder: checks a folder on this computer and puts each new JPEG in the next empty spot */
 let dir=null,seen=new Set,sizes={},wait=[],busy=false,timer=0,rawAt=0,jpgAt=0,gen=0;
 const free=()=>P.findIndex((p,j)=>j<slots()&&(!p||p.s)),camsay=t=>{$('camsay').textContent=t;$('camsay').hidden=!t};
 async function walk(d,pre,deep,out){for await(const [k,h] of d.entries()){if(k[0]=='.')continue;if(h.kind=='file')out.push([pre+k,h]);else if(deep)await walk(h,pre+k+'/',deep-1,out)}return out}
-function camState(){if(!dir)return;$('skip').hidden=!wait.length;camsay(wait.length&&free()<0?`Strip is full. ${wait.length} new photo${wait.length>1?'s are':' is'} waiting for the next guests.`:rawAt>jpgAt?'The camera is sending RAW files. Set it to JPEG so they can be used.':`Watching "${dir.name}". New photos appear by themselves.`)}
+function camState(){if(!dir)return;$('skip').hidden=!wait.length;camsay(wait.length&&free()<0?`Strip is full. ${wait.length} new photo${wait.length>1?'s are':' is'} waiting for the next guests.`:rawAt&&!jpgAt?'The camera is sending RAW files. Set it to JPEG so they can be used.':`Watching "${dir.name}". New photos appear by themselves.`)}
 async function look(){if(!dir||busy)return;busy=true;const g=gen;try{const fresh=[];for(const [k,h] of await walk(dir,'',2,[])){if(seen.has(k))continue;if(!/\.jpe?g$/i.test(k)){seen.add(k);if(/\.(arw|raw|dng)$/i.test(k))rawAt=Date.now();continue}
    const f=await h.getFile();if(!f.size||sizes[k]!==f.size){sizes[k]=f.size;continue}seen.add(k);delete sizes[k];jpgAt=Date.now()+1;fresh.push({h,t:f.lastModified,k,tries:0})}
   if(g!==gen)return;fresh.sort((a,b)=>a.t-b.t||(a.k<b.k?-1:1));wait.push(...fresh);
