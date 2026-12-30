@@ -20,7 +20,7 @@ button,.file{font:600 16px/1.2 "Work Sans",system-ui,sans-serif;min-height:46px;
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid #2f7df6;outline-offset:3px}
-input[type=text],input[type=number]{width:100%;font:16px "Work Sans",sans-serif;min-height:46px;padding:8px 12px;border:2px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=text],input[type=number],textarea{resize:vertical;width:100%;font:16px "Work Sans",sans-serif;min-height:46px;padding:8px 12px;border:2px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
 input[type=range]{width:100%;min-height:36px;accent-color:var(--hot)}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot);flex:none}
 .row{display:flex;flex-wrap:wrap;gap:10px}
@@ -81,7 +81,7 @@ label.f{display:grid;gap:4px;font-weight:600;font-size:15px}
 <div class="words"><h2 style="margin:0">Wording</h2>
 <label class="f">Big text<input type="text" id="big" maxlength="14"></label>
 <label class="f">Script line<input type="text" id="line" maxlength="40"></label>
-<label class="f">Small line<input type="text" id="small" maxlength="44"></label>
+<label class="f">Small lines (press Enter for a new line, up to 4)<textarea id="small" rows="3" maxlength="140"></textarea></label>
 <label class="c"><input type="checkbox" id="mark">Show the logo</label>
 <div class="row"><button id="logo">Use a different logo</button><button id="nologo" hidden>Back to the Kilombo logo</button><button id="reset">Reset the design</button></div>
 <p class="note">A logo with a transparent background is recoloured to match the border.</p>
@@ -171,9 +171,17 @@ function bigRow(c,B,x,y,max,size){const L=B.fest&&max<1000&&!B.wide?null:mark(B)
  const at=z=>{c.font=F1.replace('#',z);const m=c.measureText(T||'0'),up=m.actualBoundingBoxAscent,dn=m.actualBoundingBoxDescent,l=m.actualBoundingBoxLeft,h=up+dn;let lw=L?h*L.width/L.height:0,lh=h;if(T&&lw>max*.45){lh*=max*.45/lw;lw=max*.45}const tw=T?m.actualBoundingBoxRight+l:0,g=L&&T?h*.24:0;return{up,h,l,lw,lh,g,w:lw+g+tw}};
  let m=at(size);if(m.w>max){size*=max/m.w;m=at(size)}const X=x-m.w/2,t=y-m.h/2;if(L)c.drawImage(L,X,y-m.lh/2,m.lw,m.lh);if(!T)return;
  let col=B.ink;if(B.foil){col=c.createLinearGradient(0,t,0,t+m.h);[0,.45,.55,1].forEach((p,i)=>col.addColorStop(p,B.foil[i]))}c.fillStyle=col;c.fillText(T,X+m.lw+m.g+m.l,t+m.up)}
-function footer(c,B,x,y,w,h){if(B.fest&&w<1000){bigRow(c,B,x+w/2,y+h*.32,w-150,h*.5);text(c,S.line,F2,w+20,h*.29,x+w/2,y+h*.73,B.sub);text(c,S.small,F3,w-60,h*.11,x+w/2,y+h*.94,B.ink);return}B={...B,wide:w>1000};if(B.panel){c.fillStyle=B.panel;c.fillRect(x,y,w,h)}else if(B.shade){c.fillStyle=B.shade;c.fillRect(x,y,w,h)}
- const m=w-36;if(w>1000){bigRow(c,B,x+w*.24,y+h/2,w*.42,h*.68);text(c,S.line,F2,w*.48,h*.5,x+w*.72,y+h*(S.small?.4:.52),B.sub);text(c,S.small,F3,w*.45,h*.17,x+w*.72,y+h*.8,B.ink);return}
- bigRow(c,B,x+w/2,y+h*.33,m,h*.5);text(c,S.line,F2,m,h*.25,x+w/2,y+h*.71,B.sub);text(c,S.small,F3,m,h*.1,x+w/2,y+h*.9,B.ink)}
+/* small text can run over several lines: the rest of the footer shrinks to make room */
+function smalls(c,B,L,x,y,step,size,max){c.font=F3.replace('#',size);const w=Math.max(1,...L.map(t=>c.measureText(t).width));if(w>max)size*=max/w;for(const t of L){text(c,t,F3,max,size,x,y,B.ink);y+=t.trim()?step:step*.5}}
+function footer(c,B,x,y,w,h){const L=S.small.replace(/\s+$/,'').split('\n').slice(0,4),k=L.length-1,m=w-36,big=w>1000,fest=B.fest&&!big;
+ if(B.panel){c.fillStyle=B.panel;c.fillRect(x,y,w,h)}else if(B.shade){c.fillStyle=B.shade;c.fillRect(x,y,w,h)}
+ const sz=h*(big?.17:fest?.11:.1)*[1,.95,.86,.8][k],st=sz*1.2,run=L.slice(0,-1).reduce((a,t)=>a+(t.trim()?st:st*.5),0),
+  last=h*(k?(big?.88:fest?1:.92):big?.8:fest?.94:.9),first=last-run,top=first-sz*.45;
+ if(big){bigRow(c,{...B,wide:true},x+w*.24,y+h/2,w*.42,h*.68);const f=k?Math.min(h*.5,top/1.02):h*.5;text(c,S.line,F2,w*.48,f,x+w*.72,y+(k?top-f*.56:S.small?h*.4:h*.52),B.sub);smalls(c,B,L,x+w*.72,y+first,st,sz,w*.45);return}
+ const e=k?Math.min(h,top/(fest?.93:.9)):h;
+ if(fest){bigRow(c,B,x+w/2,y+e*.32,w-150,e*.5);text(c,S.line,F2,w+20,e*.29,x+w/2,y+e*.73,B.sub)}
+ else{bigRow(c,B,x+w/2,y+e*.33,m,e*.5);text(c,S.line,F2,m,e*.25,x+w/2,y+e*.71,B.sub)}
+ smalls(c,B,L,x+w/2,y+first,st,sz,fest?w-60:m)}
 
 const geo=(B,one,k)=>B.fest?(one?{mg:110,top:76,ph:900,gap:18,k:1}:{mg:50,top:196,ph:k==4?328:442,gap:14,k}):{mg:one?40:30,top:one?36:30,ph:one?950:k==4?360:476,gap:16,k};
 const strC={};function string(k,w){const id=k+w;if(!strC[id]){strC[id]=mk(w,130);const L=BORDERS[k].bulbs;lights(strC[id].getContext('2d'),w,12,w>1000?6:3,L[0],L[1])}return strC[id]}
